@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINE FURNITURE MART — Kampala</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --charcoal: #1a1a18;
+    --gold: #c4933f;
+    --gold-light: #e8c97a;
+    --warm-white: #faf8f4;
+    --mid: #6b6558;
+    --border: #d9d2c5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,248,244,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    line-height: 1.1;
+  }
+  .nav-logo span { color: var(--gold); display: block; font-size: 0.6rem; font-weight: 400; font-family: 'Jost', sans-serif; letter-spacing: 0.35em; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--mid); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--charcoal); color: var(--cream);
+    padding: 0.55rem 1.4rem; font-size: 0.78rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; min-height: 640px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+  }
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6vw 5vw 6vw 7vw;
+    background: var(--warm-white);
+  }
+  .hero-tag {
+    font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.95rem; font-weight: 300; color: var(--mid);
+    line-height: 1.75; max-width: 420px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--charcoal); color: var(--cream);
+    padding: 0.85rem 2rem; font-size: 0.82rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border: 2px solid var(--charcoal);
+    cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+  .btn-outline {
+    background: transparent; color: var(--charcoal);
+    padding: 0.85rem 2rem; font-size: 0.82rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border: 2px solid var(--charcoal);
+    cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-image {
+    position: relative; overflow: hidden;
+  }
+  .hero-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.05);
+    animation: zoomOut 8s ease forwards;
+  }
+  @keyframes zoomOut { to { transform: scale(1); } }
+  .hero-image::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(196,147,63,0.15) 0%, transparent 60%);
+  }
+  .hero-badge {
+    position: absolute; bottom: 2rem; left: 2rem;
+    background: var(--charcoal); color: var(--cream);
+    padding: 1rem 1.5rem;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    z-index: 2;
+  }
+  .hero-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold-light); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--charcoal); color: var(--gold-light);
+    padding: 0.9rem 0; overflow: hidden;
+  }
+  .marquee-inner {
+    display: flex; white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-inner span {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    padding: 0 3rem;
+  }
+  .marquee-inner span::before { content: '✦'; margin-right: 3rem; color: var(--gold); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION HEADERS ── */
+  .section-header { text-align: center; padding: 5rem 5vw 3rem; }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--charcoal);
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-rule {
+    width: 3rem; height: 2px; background: var(--gold);
+    margin: 1.5rem auto 0;
+  }
+
+  /* ── PRODUCTS ── */
+  .products { padding: 0 5vw 6rem; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .product-card {
+    background: white;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .product-card:hover { box-shadow: 0 20px 50px rgba(0,0,0,0.12); transform: translateY(-4px); }
+  .product-img {
+    height: 260px; overflow: hidden; position: relative;
+  }
+  .product-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .product-card:hover .product-img img { transform: scale(1.06); }
+  .product-label {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--gold); color: white;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+  .product-info { padding: 1.5rem; }
+  .product-cat {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--charcoal); margin-bottom: 0.5rem;
+  }
+  .product-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.6; margin-bottom: 1rem; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--charcoal); font-weight: 700;
+  }
+  .enquire-btn {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); border-bottom: 1px solid var(--gold);
+    cursor: pointer; background: none; border-top: none; border-left: none; border-right: none;
+    padding-bottom: 2px; transition: color 0.2s;
+  }
+  .enquire-btn:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+  /* ── FEATURE STRIP ── */
+  .features {
+    background: var(--cream);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-item {
+    padding: 3rem 2rem; text-align: center;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .feature-item:last-child { border-right: none; }
+  .feature-item:hover { background: white; }
+  .feat-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .feat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .feat-desc { font-size: 0.78rem; color: var(--mid); line-height: 1.6; }
+
+  /* ── BANNER ── */
+  .banner {
+    position: relative; height: 420px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .banner img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .banner-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,26,24,0.75) 0%, rgba(26,26,24,0.3) 100%);
+  }
+  .banner-content { position: relative; z-index: 2; text-align: center; color: white; padding: 2rem; }
+  .banner-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900; line-height: 1.1; margin-bottom: 1rem;
+  }
+  .banner-content h2 em { font-style: italic; color: var(--gold-light); }
+  .banner-content p { font-size: 1rem; font-weight: 300; opacity: 0.85; margin-bottom: 2rem; }
+  .btn-gold {
+    background: var(--gold); color: white;
+    padding: 0.85rem 2.5rem; font-size: 0.82rem; letter-spacing: 0.12em;
+    text-transform: uppercase; border: none; cursor: pointer; transition: background 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); color: var(--charcoal); }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+  }
+  .about-img { overflow: hidden; }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5vw 7vw 5vw 5vw;
+    background: var(--charcoal); color: var(--cream);
+  }
+  .about-tag {
+    font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .about-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; line-height: 1.15; margin-bottom: 1.5rem;
+  }
+  .about-title em { font-style: italic; color: var(--gold-light); }
+  .about-body { font-size: 0.92rem; font-weight: 300; line-height: 1.85; color: #c5bfb5; margin-bottom: 2rem; }
+  .about-stats { display: flex; gap: 2.5rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #a09890; margin-top: 0.3rem; }
+
+  /* ── CONTACT ── */
+  .contact { padding: 5rem 5vw; background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; }
+  .contact-info { }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; margin-bottom: 1.5rem;
+  }
+  .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+  .c-icon {
+    width: 42px; height: 42px; background: var(--charcoal); color: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .c-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .c-value { font-size: 0.95rem; font-weight: 500; color: var(--charcoal); }
+
+  .contact-form { }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700; margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 0.85rem 1rem;
+    border: 1px solid var(--border); background: white;
+    font-family: 'Jost', sans-serif; font-size: 0.9rem; color: var(--charcoal);
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { height: 120px; resize: vertical; }
+  .form-submit {
+    background: var(--charcoal); color: var(--cream);
+    padding: 0.9rem 2.5rem; font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border: 2px solid var(--charcoal); cursor: pointer; transition: all 0.25s; width: 100%;
+  }
+  .form-submit:hover { background: var(--gold); border-color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: #a09890;
+    padding: 4rem 5vw 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 3rem;
+    border-bottom: 1px solid #333; padding-bottom: 3rem;
+  }
+  .footer-brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900; color: var(--cream);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.7rem; }
+  .footer-col ul a { font-size: 0.85rem; color: #a09890; text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem;
+  }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ── FLOATING WHATSAPP ── */
+  .whatsapp-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    width: 56px; height: 56px; background: #25D366;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none;
+    animation: pulse 2.5s ease infinite;
+  }
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; height: auto; }
+    .hero-image { height: 55vw; min-height: 300px; }
+    .hero-text { padding: 4rem 5vw; }
+    .about { grid-template-columns: 1fr; }
+    .about-img { height: 50vw; min-height: 280px; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .features { grid-template-columns: 1fr; }
+    .feature-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-stats { flex-direction: column; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Line Furniture Mart
+    <span>Kampala, Uganda</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:0777232110">Call Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">✦ Kampala's Premier Furniture Destination</p>
+    <h1 class="hero-title">
+      Where Every Room<br>Tells a <em>Story</em>
+    </h1>
+    <p class="hero-sub">
+      Discover handcrafted and designer furniture for every corner of your home. From living rooms to boardrooms — Line Furniture Mart brings timeless elegance to Kampala.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#products">Shop Collection</a>
+      <a class="btn-outline" href="#contact">Get a Quote</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&auto=format&fit=crop&q=80"
+      alt="Luxury sofa in modern living room"
+    />
+    <div class="hero-badge">
+      <strong>500+</strong>
+      Furniture Pieces In-Store
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Living Room Sets</span>
+    <span>Bedroom Furniture</span>
+    <span>Dining Sets</span>
+    <span>Office Furniture</span>
+    <span>Wardrobes</span>
+    <span>Custom Orders</span>
+    <span>Free Delivery in Kampala</span>
+    <span>Living Room Sets</span>
+    <span>Bedroom Furniture</span>
+    <span>Dining Sets</span>
+    <span>Office Furniture</span>
+    <span>Wardrobes</span>
+    <span>Custom Orders</span>
+    <span>Free Delivery in Kampala</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header">
+    <p class="section-tag">Our Collection</p>
+    <h2 class="section-title">Furniture for Every <em>Space</em></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="products" style="padding-top:0">
+    <div class="products-grid">
+
+      <!-- Card 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop&q=80" alt="Luxury Sofa Set" />
+          <span class="product-label">Bestseller</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Living Room</p>
+          <h3 class="product-name">Royal Comfort Sofa Set</h3>
+          <p class="product-desc">Premium fabric 7-seater sofa set with solid wood frame. Available in multiple colours.</p>
+          <div class="product-footer">
+            <span class="product-price">From UGX 2.8M</span>
+            <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&auto=format&fit=crop&q=80" alt="Bedroom Set" />
+          <span class="product-label">New Arrival</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Bedroom</p>
+          <h3 class="product-name">Nordic Wood Bedroom Suite</h3>
+          <p class="product-desc">Solid mahogany bedroom set includes bed, 2 side tables & dresser with mirror.</p>
+          <div class="product-footer">
+            <span class="product-price">From UGX 3.5M</span>
+            <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=600&auto=format&fit=crop&q=80" alt="Dining Table" />
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Dining Room</p>
+          <h3 class="product-name">Marble Top Dining Set</h3>
+          <p class="product-desc">Elegant 6-seater dining table with marble finish and cushioned chairs.</p>
+          <div class="product-footer">
+            <span class="product-price">From UGX 2.2M</span>
+            <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&auto=format&fit=crop&q=80" alt="Office Furniture" />
+          <span class="product-label">Popular</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Office</p>
+          <h3 class="product-name">Executive Office Desk Set</h3>
+          <p class="product-desc">L-shaped executive desk with ergonomic leather chair. Perfect for home or corporate offices.</p>
+          <div class="product-footer">
+            <span class="product-price">From UGX 1.8M</span>
+            <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop&q=80" alt="Wardrobe" />
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Storage</p>
+          <h3 class="product-name">Sliding Door Wardrobe</h3>
+          <p class="product-desc">Floor-to-ceiling wardrobe with mirror sliding doors and internal organizer system.</p>
+          <div class="product-footer">
+            <span class="product-price">From UGX 1.5M</span>
+            <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600&auto=format&fit=crop&q=80" alt="Coffee Table" />
+          <span class="product-label">On Sale</span>
+        </div>
+        <div class="product-info">
+          <p class="product-cat">Accessories</p>
+          <h3 class="product-name">Glass & Steel Coffee Table</h3>
+          <p class="product-desc">Tempered glass top with brushed stainless-steel base. Modern and durable.</p>
+          <div class="product-footer">
+            <span class="product-price">From UGX 680K</span>
+            <button class="enquire-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature-item">
+    <div class="feat-icon">🚚</div>
+    <h4 class="feat-title">Free Delivery</h4>
+    <p class="feat-desc">Complimentary delivery within Kampala on all orders above UGX 1 million.</p>
+  </div>
+  <div class="feature-item">
+    <div class="feat-icon">🛠️</div>
+    <h4 class="feat-title">Free Assembly</h4>
+    <p class="feat-desc">Our expert team assembles and arranges furniture in your space at no extra cost.</p>
+  </div>
+  <div class="feature-item">
+    <div class="feat-icon">✦</div>
+    <h4 class="feat-title">Quality Guarantee</h4>
+    <p class="feat-desc">Every piece is quality-checked. We offer a 1-year warranty on all furniture.</p>
+  </div>
+  <div class="feature-item">
+    <div class="feat-icon">🎨</div>
+    <h4 class="feat-title">Custom Orders</h4>
+    <p class="feat-desc">Don't see what you want? We craft bespoke pieces to your exact specifications.</p>
+  </div>
+</section>
+
+<!-- BANNER -->
+<section class="banner">
+  <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1400&auto=format&fit=crop&q=80" alt="Interior design" />
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+    <h2>Transform Your Home with<br><em>Timeless Design</em></h2>
+    <p>Visit our showroom in Kampala and explore 500+ furniture pieces.</p>
+    <a class="btn-gold" href="tel:0777232110">☎ Call: 0777 232 110</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800&auto=format&fit=crop&q=80" alt="Furniture showroom" />
+  </div>
+  <div class="about-text">
+    <p class="about-tag">✦ Our Story</p>
+    <h2 class="about-title">Kampala's Most <em>Trusted</em> Furniture Mart</h2>
+    <p class="about-body">
+      Line Furniture Mart was founded with a single mission: to bring world-class furniture to every home in Uganda. From affordable everyday pieces to luxury statement items, our showroom in Kampala houses a curated collection built to last. We believe that beautiful living spaces shouldn't cost a fortune — which is why we offer flexible payment options, custom orders, and unmatched after-sales service.
+    </p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div>
+        <div class="stat-num">10K+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years of Service</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header" style="padding-top:0">
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="section-title">Visit or <em>Contact</em> Us</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>We'd Love to Hear From You</h3>
+
+      <div class="contact-detail">
+        <div class="c-icon">📍</div>
+        <div>
+          <p class="c-label">Location</p>
+          <p class="c-value">Kampala, Uganda<br>Visit our showroom — open 7 days a week</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="c-icon">📞</div>
+        <div>
+          <p class="c-label">Phone / WhatsApp</p>
+          <p class="c-value"><a href="tel:0777232110" style="color:inherit;text-decoration:none">0777 232 110</a></p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="c-icon">🕒</div>
+        <div>
+          <p class="c-label">Opening Hours</p>
+          <p class="c-value">Mon – Sat: 8:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 5:00 PM</p>
+        </div>
+      </div>
+
+      <br>
+      <a class="btn-primary" href="https://wa.me/256777232110" target="_blank">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send an Enquiry</h3>
+      <div class="form-group">
+        <input type="text" placeholder="Your Full Name" />
+      </div>
+      <div class="form-group">
+        <input type="tel" placeholder="Phone Number" />
+      </div>
+      <div class="form-group">
+        <select>
+          <option value="" disabled selected>Select Furniture Category</option>
+          <option>Living Room Furniture</option>
+          <option>Bedroom Furniture</option>
+          <option>Dining Sets</option>
+          <option>Office Furniture</option>
+          <option>Wardrobes & Storage</option>
+          <option>Custom Order</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <textarea placeholder="Tell us what you're looking for…"></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Thank you! We will contact you on 0777 232 110 shortly.')">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>Line Furniture Mart</h2>
+      <p>Kampala's premier destination for quality furniture. Transforming living spaces across Uganda with timeless design and unmatched craftsmanship.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#products">Living Room</a></li>
+        <li><a href="#products">Bedroom</a></li>
+        <li><a href="#products">Dining Room</a></li>
+        <li><a href="#products">Office</a></li>
+        <li><a href="#products">Wardrobes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:0777232110">📞 0777 232 110</a></li>
+        <li><a href="https://wa.me/256777232110" target="_blank">💬 WhatsApp</a></li>
+        <li><a href="#about">📍 Kampala, Uganda</a></li>
+        <li><a href="#contact">✉ Send Enquiry</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Line Furniture Mart. All rights reserved.</span>
+    <span>Kampala, Uganda · <a href="tel:0777232110">0777 232 110</a></span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-float" href="https://wa.me/256777232110" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+</body>
+</html>
